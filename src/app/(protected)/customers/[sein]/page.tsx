@@ -5,9 +5,31 @@ import { SectionCards } from "@/components/section-cards";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
-import data from "./data.json";
+import { createClient } from "@/lib/supabase/server";
+import { Customers } from "@/lib/schema/customer";
+import { redirect } from "next/navigation";
 
-export default function Page() {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ sein: string }>;
+}) {
+  const { sein } = await params;
+
+  const supabase = await createClient();
+  const { data } = await supabase.from("customer").select("*");
+  const result = Customers.safeParse(data);
+  const customers = result.success ? result.data : [];
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const activeCustomer = customers.find((customer) => customer.sein === sein);
+  if (!activeCustomer) {
+    return redirect("/");
+  }
+
   return (
     <SidebarProvider
       style={
@@ -17,17 +39,17 @@ export default function Page() {
         } as React.CSSProperties
       }
     >
-      <AppSidebar variant="inset" />
+      <AppSidebar customers={customers} email={user?.email || ""} />
       <SidebarInset>
-        <SiteHeader />
+        <SiteHeader customer={activeCustomer} />
         <div className="flex flex-1 flex-col">
           <div className="@container/main flex flex-1 flex-col gap-2">
             <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-              <SectionCards />
+              {/* <SectionCards /> */}
               <div className="px-4 lg:px-6">
-                <ChartAreaInteractive />
+                {/* <ChartAreaInteractive /> */}
               </div>
-              <DataTable data={data} />
+              {/* <DataTable data={data} /> */}
             </div>
           </div>
         </div>

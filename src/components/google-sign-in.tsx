@@ -1,5 +1,5 @@
+import { signInWithGoogle } from "@/app/(auth)/sign-in/actions";
 import { Button } from "@/components/ui/button";
-import { signInWithGoogle } from "../actions";
 
 export default async function GoogleSignIn() {
   return (
