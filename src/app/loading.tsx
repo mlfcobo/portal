@@ -1,6 +1,16 @@
-import { Skeleton } from "@/components/ui/skeleton";
+"use client";
 
-export default function Loading() {
+import { Skeleton } from "@/components/ui/skeleton";
+import { usePathname } from "next/navigation";
+
+const RootLoading = () => {
+  const pathname = usePathname();
+
+  const isRoot = pathname === "/";
+  if (!isRoot) {
+    return null;
+  }
+
   return (
     <div className="mx-auto w-full max-w-[1200px] px-4 @lg:px-6 @xl:px-12 @2xl:px-20 @3xl:px-24 my-8 flex flex-col gap-8">
       <Skeleton className="h-[40px] w-full lg:max-w-sm" />
@@ -11,4 +21,6 @@ export default function Loading() {
       </div>
     </div>
   );
-}
+};
+
+export default RootLoading;

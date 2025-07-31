@@ -1,8 +1,7 @@
 "use client";
 
-import { IconCirclePlusFilled, IconMail, type Icon } from "@tabler/icons-react";
+import { IconDashboard, IconListDetails } from "@tabler/icons-react";
 
-import { Button } from "@/components/ui/button";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -10,16 +9,28 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
-export function NavMain({
-  items,
-}: {
-  items: {
-    title: string;
-    url: string;
-    icon?: Icon;
-  }[];
-}) {
+export function NavMain({ sein }: { sein: string }) {
+  const items = [
+    {
+      title: "Dashboard",
+      url: `/customers/${sein}`,
+      icon: IconDashboard,
+    },
+    {
+      title: "Report Files",
+      url: `/customers/${sein}/files`,
+      icon: IconListDetails,
+    },
+  ];
+
+  const pathname = usePathname();
+  const isActive = (itemHref: string) => {
+    return pathname === itemHref;
+  };
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
@@ -30,8 +41,18 @@ export function NavMain({
                 tooltip={item.title}
                 className="cursor-pointer"
               >
-                {item.icon && <item.icon />}
-                <span>{item.title}</span>
+                <Link
+                  href={item.url}
+                  className={cn(
+                    isActive(item.url)
+                      ? "text-primary"
+                      : "text-muted-foreground",
+                    "flex items-center gap-x-2.5 rounded-md text-sm font-medium transition"
+                  )}
+                >
+                  {item.icon && <item.icon size={20} />}
+                  <span>{item.title}</span>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}

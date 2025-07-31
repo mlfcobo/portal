@@ -1,13 +1,4 @@
-import { AppSidebar } from "@/components/app-sidebar";
-import { ChartAreaInteractive } from "@/components/chart-area-interactive";
-import { DataTable } from "@/components/data-table";
-import { SectionCards } from "@/components/section-cards";
-import { SiteHeader } from "@/components/site-header";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-
-import { createClient } from "@/lib/supabase/server";
-import { Customers } from "@/lib/schema/customer";
-import { redirect } from "next/navigation";
+import MonthlyDashboard from "@/components/dashboard/monthly";
 
 export default async function Page({
   params,
@@ -15,45 +6,10 @@ export default async function Page({
   params: Promise<{ sein: string }>;
 }) {
   const { sein } = await params;
-
-  const supabase = await createClient();
-  const { data } = await supabase.from("customer").select("*");
-  const result = Customers.safeParse(data);
-  const customers = result.success ? result.data : [];
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const activeCustomer = customers.find((customer) => customer.sein === sein);
-  if (!activeCustomer) {
-    return redirect("/");
-  }
-
+  await new Promise((resolve) => setTimeout(resolve, 3000)); // Simulate data fetching delay
   return (
-    <SidebarProvider
-      style={
-        {
-          "--sidebar-width": "calc(var(--spacing) * 72)",
-          "--header-height": "calc(var(--spacing) * 12)",
-        } as React.CSSProperties
-      }
-    >
-      <AppSidebar customers={customers} email={user?.email || ""} />
-      <SidebarInset>
-        <SiteHeader customer={activeCustomer} />
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-              {/* <SectionCards /> */}
-              <div className="px-4 lg:px-6">
-                {/* <ChartAreaInteractive /> */}
-              </div>
-              {/* <DataTable data={data} /> */}
-            </div>
-          </div>
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+    <div className="@container/main flex flex-1 flex-col gap-2 px-4 lg:px-6">
+      <MonthlyDashboard sein={sein} />
+    </div>
   );
 }

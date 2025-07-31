@@ -1,7 +1,3 @@
-"use client";
-
-import { IconDashboard, IconHelp, IconListDetails } from "@tabler/icons-react";
-
 import { NavMain } from "@/components/nav-main";
 import { NavSecondary } from "@/components/nav-secondary";
 import { NavUser } from "@/components/nav-user";
@@ -11,50 +7,34 @@ import {
   SidebarFooter,
   SidebarHeader,
 } from "@/components/ui/sidebar";
-import { TypeCustomer } from "@/lib/schema/customer";
+import { Customers } from "@/lib/schema/customer";
 import { CustomerSwitcher } from "./customer-switcher";
+import { NavShortcuts } from "./nav-shortcuts";
+import { createClient } from "@/lib/supabase/server";
 
-const data = {
-  navMain: [
-    {
-      title: "Dashboard",
-      url: "#",
-      icon: IconDashboard,
-    },
-    {
-      title: "Report Files",
-      url: "#",
-      icon: IconListDetails,
-    },
-  ],
+export async function AppSidebar({ sein }: { sein: string }) {
+  const supabase = await createClient();
 
-  navSecondary: [
-    {
-      title: "Get Help",
-      url: "#",
-      icon: IconHelp,
-    },
-  ],
-};
+  const { data } = await supabase
+    .from("customer_access")
+    .select(`customer:customer!inner(*)`);
 
-export function AppSidebar({
-  customers,
-  email,
-}: {
-  customers: TypeCustomer[];
-  email: string;
-}) {
+  const customers = data?.map((access) => access.customer);
+  const result = Customers.safeParse(customers);
+  const parsedCustomers = result.success ? result.data : [];
+
   return (
     <Sidebar collapsible="offcanvas" variant="inset">
       <SidebarHeader>
-        <CustomerSwitcher customers={customers} />
+        <CustomerSwitcher customers={parsedCustomers} sein={sein} />
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavSecondary items={data.navSecondary} className="ml-2 mt-auto" />
+        <NavMain sein={sein} />
+        <NavShortcuts />
+        <NavSecondary />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser email={email} />
+        <NavUser />
       </SidebarFooter>
     </Sidebar>
   );

@@ -1,5 +1,4 @@
 "use client";
-
 import * as React from "react";
 import { ChevronsUpDown, Plus } from "lucide-react";
 
@@ -8,8 +7,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -18,15 +15,39 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import {
+  IconAxe,
+  IconBuildingCottage,
+  IconBuildingFactory,
+  IconBuildings,
+  IconPlant,
+} from "@tabler/icons-react";
 import { TypeCustomer } from "@/lib/schema/customer";
+import { useRouter } from "next/navigation";
 
-export function CustomerSwitcher({ customers }: { customers: TypeCustomer[] }) {
+const BusinessIcons = {
+  Processing: IconBuildingFactory,
+  Mall: IconBuildings,
+  Mining: IconAxe,
+  "Agricultural Farm": IconPlant,
+  "Prawn Farm": IconBuildingCottage,
+};
+
+export const CustomerSwitcher = ({
+  customers,
+  sein,
+}: {
+  customers: TypeCustomer[];
+  sein: string;
+}) => {
+  const router = useRouter();
   const { isMobile } = useSidebar();
-  const [activeCustomer, setActiveCustomer] = React.useState(customers[0]);
 
-  if (!activeCustomer) {
-    return null;
-  }
+  const activeCustomer = customers.find((c) => c.sein === sein)!;
+  const Icon =
+    BusinessIcons[
+      activeCustomer.business_category as keyof typeof BusinessIcons
+    ] ?? Plus;
 
   return (
     <SidebarMenu>
@@ -37,9 +58,12 @@ export function CustomerSwitcher({ customers }: { customers: TypeCustomer[] }) {
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
+              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-sm">
+                <Icon className="size-4" />
+              </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">
-                  {activeCustomer.name}
+                  {activeCustomer.short_name}
                 </span>
                 <span className="truncate text-xs">
                   {activeCustomer.market_category}
@@ -57,27 +81,26 @@ export function CustomerSwitcher({ customers }: { customers: TypeCustomer[] }) {
             <DropdownMenuLabel className="text-muted-foreground text-xs">
               Customers
             </DropdownMenuLabel>
-            {customers.map((customer, index) => (
+            {customers.map((customer) => (
               <DropdownMenuItem
                 key={customer.id}
-                onClick={() => setActiveCustomer(customer)}
+                onClick={() => router.push(`/customers/${customer.sein}`)}
                 className="gap-2 p-2"
               >
+                <div className="flex size-6 items-center justify-center rounded-md border">
+                  {React.createElement(
+                    BusinessIcons[
+                      customer.business_category as keyof typeof BusinessIcons
+                    ] || Plus,
+                    { className: "size-3.5 shrink-0" }
+                  )}
+                </div>
                 {customer.short_name}
               </DropdownMenuItem>
             ))}
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="gap-2 p-2">
-              <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
-                <Plus className="size-4" />
-              </div>
-              <div className="text-muted-foreground font-medium">
-                Add customer
-              </div>
-            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>
     </SidebarMenu>
   );
-}
+};

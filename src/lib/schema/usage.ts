@@ -1,0 +1,15 @@
+import z from "zod";
+
+export const MonthlyConsumption = z.object({
+  id: z.number(),
+  customer_sein: z.string(),
+  created_at: z.coerce.date(),
+  year: z.number(),
+  month: z.number(),
+  kwh_total: z.number(),
+  kvarh_total: z.number(),
+});
+
+export const MonthlyConsumptions = z.array(MonthlyConsumption);
+
+export type TypeMonthlyConsumption = z.infer<typeof MonthlyConsumption>;

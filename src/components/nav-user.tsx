@@ -1,4 +1,5 @@
 "use client";
+
 import { IconDotsVertical, IconLogout } from "@tabler/icons-react";
 
 import {
@@ -14,11 +15,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import Image from "next/image";
-import type { User } from "@supabase/supabase-js";
 import { signOutAction } from "@/lib/supabase/actions";
 import { Button } from "./ui/button";
 
-export function NavUser({ email }: { email: string }) {
+export function NavUser() {
   const { isMobile } = useSidebar();
 
   return (
@@ -40,9 +40,6 @@ export function NavUser({ email }: { email: string }) {
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">CEBECO I Portal</span>
-                <span className="text-muted-foreground truncate text-xs">
-                  {email}
-                </span>
               </div>
               <IconDotsVertical className="ml-auto size-4" />
             </SidebarMenuButton>
