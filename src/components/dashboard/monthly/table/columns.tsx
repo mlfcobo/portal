@@ -1,17 +1,10 @@
-import { DataTableColumnHeader } from "@/components/data-table/column-header";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { DataTableColumnHeader } from "@/components/data-table-common/column-header";
+import LoadingIndicator from "@/components/link-loading-indicator";
 import { TypeMonthlyConsumption } from "@/lib/schema/usage";
 import { toMonthName } from "@/lib/utils";
 
-import { IconDotsVertical } from "@tabler/icons-react";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
+import Link from "next/link";
 
 const columnHelper = createColumnHelper<TypeMonthlyConsumption>();
 
@@ -46,7 +39,7 @@ export const columns = [
   }),
   columnHelper.accessor("kwh_total", {
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Energy Consumed (kwh)" />
+      <DataTableColumnHeader column={column} title="Energy Consumed (kWh)" />
     ),
     enableSorting: false,
     meta: {
@@ -78,25 +71,22 @@ export const columns = [
   }),
   {
     id: "actions",
-    cell: () => (
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            className="data-[state=open]:bg-muted text-muted-foreground flex size-8"
-            size="icon"
-          >
-            <IconDotsVertical />
-            <span className="sr-only">Open menu</span>
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-32">
-          <DropdownMenuItem>View</DropdownMenuItem>
-          <DropdownMenuItem>Edit</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Actions" />
     ),
+    cell: ({ row }) => {
+      const { customer_sein, year, month } = row.original;
+      const path = `/customers/${customer_sein}/${year}/${month}`;
+
+      return (
+        <Link
+          href={path}
+          prefetch={false}
+          className="flex items-center gap-0.5 w-full justify-between"
+        >
+          <LoadingIndicator />
+        </Link>
+      );
+    },
   },
 ] as ColumnDef<TypeMonthlyConsumption>[];

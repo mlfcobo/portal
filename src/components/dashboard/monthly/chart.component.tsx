@@ -1,5 +1,5 @@
 "use client";
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Card, CardContent } from "@/components/ui/card";
@@ -47,9 +47,10 @@ export function MonthlyConsumptionChart({
           <AreaChart
             data={items}
             margin={{
-              left: 48,
-              right: 48,
-              top: 0,
+              left: 8,
+              right: 8,
+              top: 5,
+              bottom: 5,
             }}
           >
             <defs>
@@ -83,14 +84,15 @@ export function MonthlyConsumptionChart({
               dataKey="date"
               tickLine={false}
               axisLine={false}
+              minTickGap={16}
               tickFormatter={(value) => {
-                const date = new Date(value);
-                return date.toLocaleDateString("en-US", {
+                return new Date(value).toLocaleDateString("en-US", {
                   month: "short",
                   year: "numeric",
                 });
               }}
             />
+            <YAxis />
             <ChartTooltip
               cursor={false}
               defaultIndex={isMobile ? -1 : 10}
@@ -99,6 +101,7 @@ export function MonthlyConsumptionChart({
                   className="w-[160px]"
                   indicator="dot"
                   labelFormatter={(value) => {
+                    console.log({ value });
                     return new Date(value).toLocaleDateString("en-US", {
                       month: "long",
                       year: "numeric",

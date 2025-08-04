@@ -22,7 +22,7 @@ export function NavMain({ sein }: { sein: string }) {
     },
     {
       title: "Report Files",
-      url: `/customers/${sein}/files`,
+      url: `/customers/${sein}/reports`,
       icon: IconListDetails,
     },
   ];
