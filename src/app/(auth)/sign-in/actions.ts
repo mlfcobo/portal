@@ -1,12 +1,14 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { getBaseUrl } from "@/lib/utils";
 import { redirect } from "next/navigation";
 
 export async function signInWithGoogle() {
   const supabase = await createClient();
 
-  const host = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
+  const host = getBaseUrl();
+  console.log({ host });
   const url = `${host}/auth/callback`;
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
