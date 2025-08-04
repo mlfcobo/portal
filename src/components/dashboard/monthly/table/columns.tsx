@@ -1,5 +1,5 @@
-import { DataTableColumnHeader } from "@/components/data-table-common/column-header";
-import LoadingIndicator from "@/components/link-loading-indicator";
+import { DataTableColumnHeader } from "@/components/common/column-header";
+import LoadingIndicator from "@/components/common/link-loading-indicator";
 import { TypeMonthlyConsumption } from "@/lib/schema/usage";
 import { toMonthName } from "@/lib/utils";
 

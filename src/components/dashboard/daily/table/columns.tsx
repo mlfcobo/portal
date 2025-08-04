@@ -1,4 +1,4 @@
-import { DataTableColumnHeader } from "@/components/data-table-common/column-header";
+import { DataTableColumnHeader } from "@/components/common/column-header";
 import { TypeDailyConsumption } from "@/lib/schema/usage";
 
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";

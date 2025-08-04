@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Terminal } from "lucide-react";
-import GoogleSignIn from "@/components/google-sign-in";
-import { SignInAlert } from "@/components/sign-in-alert";
+import GoogleSignIn from "@/components/auth/google-sign-in";
+import { SignInAlert } from "@/components/auth/sign-in-alert";
 
 export default async function SignInPage() {
   return (

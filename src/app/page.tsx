@@ -1,4 +1,4 @@
-import CustomerList from "@/components/customer-list";
+import CustomerList from "@/components/navigation/customer-list";
 import { Customers } from "@/lib/schema/customer";
 import { createClient } from "@/lib/supabase/server";
 

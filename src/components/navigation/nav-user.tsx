@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/sidebar";
 import Image from "next/image";
 import { signOutAction } from "@/lib/supabase/actions";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 
 export function NavUser() {
   const { isMobile } = useSidebar();

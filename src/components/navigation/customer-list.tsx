@@ -1,7 +1,7 @@
 import { TypeCustomer } from "@/lib/schema/customer";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { Input } from "./ui/input";
+import { Input } from "../ui/input";
 
 export default function CustomerList({
   customers,
