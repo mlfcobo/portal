@@ -1,7 +1,6 @@
 import { TypeCustomer } from "@/lib/schema/customer";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { Input } from "../ui/input";
 
 export default function CustomerList({
   customers,
@@ -10,7 +9,6 @@ export default function CustomerList({
 }) {
   return (
     <div className="mx-auto w-full max-w-[1200px] px-4 @lg:px-6 @xl:px-12 @2xl:px-20 @3xl:px-24 my-8 flex flex-col gap-8">
-      <Input placeholder="Search for a customer" className="lg:max-w-sm" />
       <div className="grid grid-cols-1 gap-2 md:gap-4 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
         {customers.map((customer) => (
           <Link

@@ -20,7 +20,6 @@ export default function Loading() {
     >
       <Sidebar collapsible="offcanvas" variant="inset" className="px-4">
         <SidebarHeader>
-          {/* <CustomerSwitcher customers={parsedCustomers} sein={sein} /> */}
           <Skeleton className="h-[60px]" />
         </SidebarHeader>
         <SidebarContent>

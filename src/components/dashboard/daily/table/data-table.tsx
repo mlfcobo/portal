@@ -1,6 +1,5 @@
 "use client";
 import * as React from "react";
-import { IconPlus } from "@tabler/icons-react";
 import {
   ColumnFiltersState,
   flexRender,
@@ -13,7 +12,6 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table";
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,

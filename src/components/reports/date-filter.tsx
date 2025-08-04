@@ -34,7 +34,7 @@ export function DateSearchParamPicker({
   }, 500);
 
   const handleChange = (day: Date) => {
-    setDate((prev) => {
+    setDate(() => {
       debouncedSetRangeValue(day);
       return day;
     });
