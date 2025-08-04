@@ -37,7 +37,10 @@ export default function FileCard({
   return (
     <Card className="rounded-md transition ease-in-out duration-150 cursor-pointer hover:bg-gray-50 group hover:scale-105 hover:shadow-lg">
       <CardHeader className="flex flex-col justify-between items-baseline gap-1">
-        <Badge className="text-xs" variant="default">
+        <Badge
+          className="text-xs"
+          variant={type == "CLEAN" ? "default" : "outline"}
+        >
           {type}
         </Badge>
         <div className="w-full flex justify-between items-center">

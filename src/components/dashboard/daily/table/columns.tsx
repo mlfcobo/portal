@@ -36,7 +36,7 @@ export const columns = [
     },
     cell: ({ row }) => {
       return (
-        <span className="select-all font-medium">
+        <span className="select-all font-medium font-mono">
           {row.original.kwh_total.toLocaleString()}
         </span>
       );
@@ -52,7 +52,7 @@ export const columns = [
     },
     cell: ({ row }) => {
       return (
-        <span className="select-all font-medium">
+        <span className="select-all font-medium font-mono">
           {row.original.kvarh_total.toLocaleString()}
         </span>
       );
